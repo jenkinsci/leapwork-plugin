@@ -383,7 +383,10 @@ public final class PluginHandler {
 
 		try {
 			listener.getLogger().println("Leapwork request URL: " + uri);
-			Response response = client.preparePut(uri).setHeader("AccessKey", accessKey).setBody("").execute().get();
+			Response response = client.preparePut(uri)
+        .setHeader("AccessKey", accessKey)
+        .setHeader("X-Leapwork-Client", "Jenkins")
+        .setBody("").execute().get();
 
 			switch (response.getStatusCode()) {
 			case 200:
